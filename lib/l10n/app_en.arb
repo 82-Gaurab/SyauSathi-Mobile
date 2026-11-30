@@ -13,5 +13,14 @@
   "englishLanguage": "English",
   "recommendedLanguage": "सिफारिस गरिएको",
   "continueNepali": "अगाडि बढ्नुहोस्",
-  "continueEnglish": "Continue"
+  "continueEnglish": "Continue",
+  "onboardingSkip": "Skip",
+  "onboardingDiseaseTitle": "Plant looking sick? Identify it with a picture!",
+  "onboardingDiseaseDescription": "Take a photo of unusual symptoms on leaves, fruits, or branches to learn about possible diseases and treatments.",
+  "onboardingExpertTitle": "Get advice from agricultural experts!",
+  "onboardingExpertDescription": "Ask questions about plant diseases and farming challenges, and get guidance from experienced agricultural professionals.",
+  "onboardingSeasonalTitle": "Get seasonal farming advice!",
+  "onboardingSeasonalDescription": "Know what to do and when to do it. Get timely recommendations to help manage your orchard throughout the seasons.",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get started"
 }

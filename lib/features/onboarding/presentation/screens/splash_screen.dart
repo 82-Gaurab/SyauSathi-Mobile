@@ -47,7 +47,44 @@ class _SplashScreenState extends State<SplashScreen> {
                   right: 0,
                   bottom: 0,
                   height: screenHeight * 0.29,
-                  child: const SplashLandscapePlaceholder(),
+                  child: SizedBox.expand(
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Background landscape color.
+                        Container(color: const Color(0xFF294C3D)),
+
+                        // Placeholder for mountain illustration.
+                        const Center(
+                          child: Icon(
+                            Icons.image_outlined,
+                            size: 45,
+                            color: Color(0xFFB8C6AE),
+                          ),
+
+                          // Later replace with:
+                          // Image.asset(
+                          //   'assets/images/splash_mountains.png',
+                          //   fit: BoxFit.cover,
+                          // ),
+                        ),
+
+                        // Bottom foreground landscape.
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Container(
+                            height: 45,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFF4F6B43),
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(50),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
 
                 // Main logo and application information.
@@ -58,7 +95,33 @@ class _SplashScreenState extends State<SplashScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const SplashLogoPlaceholder(),
+                      Container(
+                        width: 88,
+                        height: 88,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFFF5F0DC),
+                          border: Border.all(
+                            color: const Color(0xFFD5A33B),
+                            width: 2,
+                          ),
+                        ),
+                        child: const Center(
+                          // Replace this icon with your actual logo image.
+                          child: Icon(
+                            Icons.image_outlined,
+                            size: 38,
+                            color: Color(0xFF1E3B2F),
+                          ),
+
+                          // Later:
+                          // child: Image.asset(
+                          //   'assets/images/app_logo.png',
+                          //   width: 65,
+                          //   height: 65,
+                          // ),
+                        ),
+                      ),
 
                       const SizedBox(height: 14),
 
@@ -108,78 +171,6 @@ class _SplashScreenState extends State<SplashScreen> {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class SplashLogoPlaceholder extends StatelessWidget {
-  const SplashLogoPlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 88,
-      height: 88,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: const Color(0xFFF5F0DC),
-        border: Border.all(color: const Color(0xFFD5A33B), width: 2),
-      ),
-      child: const Center(
-        // Replace this icon with your actual logo image.
-        child: Icon(Icons.image_outlined, size: 38, color: Color(0xFF1E3B2F)),
-
-        // Later:
-        // child: Image.asset(
-        //   'assets/images/app_logo.png',
-        //   width: 65,
-        //   height: 65,
-        // ),
-      ),
-    );
-  }
-}
-
-class SplashLandscapePlaceholder extends StatelessWidget {
-  const SplashLandscapePlaceholder({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox.expand(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Background landscape color.
-          Container(color: const Color(0xFF294C3D)),
-
-          // Placeholder for mountain illustration.
-          const Center(
-            child: Icon(
-              Icons.image_outlined,
-              size: 45,
-              color: Color(0xFFB8C6AE),
-            ),
-
-            // Later replace with:
-            // Image.asset(
-            //   'assets/images/splash_mountains.png',
-            //   fit: BoxFit.cover,
-            // ),
-          ),
-
-          // Bottom foreground landscape.
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: 45,
-              decoration: const BoxDecoration(
-                color: Color(0xFF4F6B43),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(50)),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

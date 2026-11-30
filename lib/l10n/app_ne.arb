@@ -13,5 +13,14 @@
   "englishLanguage": "English",
   "recommendedLanguage": "सिफारिस गरिएको",
   "continueNepali": "अगाडि बढ्नुहोस्",
-  "continueEnglish": "Continue"
+  "continueEnglish": "Continue",
+  "onboardingSkip": "छोड्नुहोस्",
+  "onboardingDiseaseTitle": "रुख बिरामी? चित्र हेरेर चिन्हुहोस्।",
+  "onboardingDiseaseDescription": "पात, फल वा हाँगामा देखिएका असामान्य लक्षणको तस्बिर खिच्नुहोस् — सम्भावित रोग र उपचार बुझ्नुहोस्।",
+  "onboardingExpertTitle": "विशेषज्ञको सुझाव पाउनुहोस्!",
+  "onboardingExpertDescription": "बिरुवाको रोग तथा खेतीका समस्याबारे प्रश्न सोध्नुहोस् र अनुभवी कृषि विशेषज्ञबाट सुझाव पाउनुहोस्।",
+  "onboardingSeasonalTitle": "मौसमी सल्लाह पाउनुहोस्!",
+  "onboardingSeasonalDescription": "कुन काम कहिले गर्ने भन्ने जानकारी समयमै पाउनुहोस् र आफ्नो बगैँचाको राम्रो व्यवस्थापन गर्नुहोस्।",
+  "onboardingNext": "अर्को",
+  "onboardingStart": "सुरु गरौँ"
 }

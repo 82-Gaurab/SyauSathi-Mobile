@@ -41,4 +41,34 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get continueEnglish => 'Continue';
+
+  @override
+  String get onboardingSkip => 'छोड्नुहोस्';
+
+  @override
+  String get onboardingDiseaseTitle => 'रुख बिरामी? चित्र हेरेर चिन्हुहोस्।';
+
+  @override
+  String get onboardingDiseaseDescription =>
+      'पात, फल वा हाँगामा देखिएका असामान्य लक्षणको तस्बिर खिच्नुहोस् — सम्भावित रोग र उपचार बुझ्नुहोस्।';
+
+  @override
+  String get onboardingExpertTitle => 'विशेषज्ञको सुझाव पाउनुहोस्!';
+
+  @override
+  String get onboardingExpertDescription =>
+      'बिरुवाको रोग तथा खेतीका समस्याबारे प्रश्न सोध्नुहोस् र अनुभवी कृषि विशेषज्ञबाट सुझाव पाउनुहोस्।';
+
+  @override
+  String get onboardingSeasonalTitle => 'मौसमी सल्लाह पाउनुहोस्!';
+
+  @override
+  String get onboardingSeasonalDescription =>
+      'कुन काम कहिले गर्ने भन्ने जानकारी समयमै पाउनुहोस् र आफ्नो बगैँचाको राम्रो व्यवस्थापन गर्नुहोस्।';
+
+  @override
+  String get onboardingNext => 'अर्को';
+
+  @override
+  String get onboardingStart => 'सुरु गरौँ';
 }

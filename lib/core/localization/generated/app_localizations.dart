@@ -163,6 +163,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get continueEnglish;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingDiseaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant looking sick? Identify it with a picture!'**
+  String get onboardingDiseaseTitle;
+
+  /// No description provided for @onboardingDiseaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of unusual symptoms on leaves, fruits, or branches to learn about possible diseases and treatments.'**
+  String get onboardingDiseaseDescription;
+
+  /// No description provided for @onboardingExpertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get advice from agricultural experts!'**
+  String get onboardingExpertTitle;
+
+  /// No description provided for @onboardingExpertDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask questions about plant diseases and farming challenges, and get guidance from experienced agricultural professionals.'**
+  String get onboardingExpertDescription;
+
+  /// No description provided for @onboardingSeasonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get seasonal farming advice!'**
+  String get onboardingSeasonalTitle;
+
+  /// No description provided for @onboardingSeasonalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Know what to do and when to do it. Get timely recommendations to help manage your orchard throughout the seasons.'**
+  String get onboardingSeasonalDescription;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
 }
 
 class _AppLocalizationsDelegate

@@ -12,7 +12,7 @@ class UserSessionService {
     await _sharedPreferences.setString(_keyLanguage, language);
   }
 
-  String? getLanguage() {
-    return _sharedPreferences.getString(_keyLanguage);
+  String getLanguage() {
+    return _sharedPreferences.getString(_keyLanguage) ?? "ne";
   }
 }

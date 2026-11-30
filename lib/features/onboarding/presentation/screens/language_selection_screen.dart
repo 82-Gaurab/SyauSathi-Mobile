@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
+import 'package:syau_sewa_mobile/core/services/user_session_service.dart';
+import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/onboarding_screen.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 
 import '../widgets/language_option_tile.dart';
 
@@ -13,6 +17,7 @@ class LanguageSelectionScreen extends StatefulWidget {
 }
 
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
+  final talker = TalkerFlutter.init();
   static const Color backgroundColor = Color(0xFFFFFEFC);
   static const Color primaryColor = Color(0xFF24483A);
   static const Color buttonColor = Color(0xFFA71936);
@@ -25,6 +30,19 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context)!;
+
+    void onContinue() {
+      final _session = GetIt.instance<UserSessionService>();
+
+      _session.setLanguage(language: selectedLanguage);
+
+      talker.info("Language Set: $selectedLanguage");
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => OnboardingScreen()),
+      );
+    }
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -106,9 +124,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                           width: double.infinity,
                           height: 48,
                           child: ElevatedButton(
-                            onPressed: () {
-                              // Persistence and navigation will be added later.
-                            },
+                            onPressed: onContinue,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: buttonColor,
                               foregroundColor: Colors.white,
