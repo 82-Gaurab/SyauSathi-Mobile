@@ -72,4 +72,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingStart => 'Get started';
+
+  @override
+  String get mobileNumberTitle => 'Your Mobile Number';
+
+  @override
+  String get mobileNumberSubtitle => 'We will send you a 6-digit code via SMS.';
+
+  @override
+  String get mobileNumberLabel => 'Mobile Number';
+
+  @override
+  String get mobileNumberPrefix => '977';
+
+  @override
+  String get mobileNumberHint => '98XXXXXXXX';
+
+  @override
+  String get mobileNumberPrivacy =>
+      'Your number will not be shared with anyone.';
+
+  @override
+  String get sendOtp => 'Send Code';
+
+  @override
+  String get otpTitle => 'Enter Verification Code';
+
+  @override
+  String get otpSubtitle =>
+      'Enter the 6-digit code sent to your mobile number.';
+
+  @override
+  String get otpNotReceived => 'Didn\'t receive the code?';
+
+  @override
+  String get otpResendTimer => 'Resend in 0:42';
+
+  @override
+  String get verifyOtp => 'Verify';
+
+  @override
+  String get orchardStep => 'FINAL STEP';
+
+  @override
+  String get orchardTitle => 'Your Orchard';
+
+  @override
+  String get orchardSubtitle =>
+      'Your district is required. The other details help us provide better recommendations.';
+
+  @override
+  String get orchardNameLabel => 'Name';
+
+  @override
+  String get orchardNameHint => 'Enter your name';
+
+  @override
+  String get districtLabel => 'District *';
+
+  @override
+  String get districtDefault => 'Mustang';
+
+  @override
+  String get municipalityLabel => 'Municipality';
+
+  @override
+  String get municipalityDefault => 'Gharpajhong Rural Municipality';
+
+  @override
+  String get treeCountLabel => 'Number of trees (approx.)';
+
+  @override
+  String get treeCountHint => '50';
+
+  @override
+  String get orchardTypeLabel => 'Orchard Type';
+
+  @override
+  String get orchardTraditional => 'Traditional';
+
+  @override
+  String get orchardHighDensity => 'High Density';
+
+  @override
+  String get orchardOther => 'Other';
+
+  @override
+  String get orchardStart => 'Get Started';
 }

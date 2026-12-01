@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
+import 'package:syau_sewa_mobile/features/auth/presentation/screens/mobile_number_screen.dart';
 import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/onboarding_item.dart';
 import 'package:syau_sewa_mobile/features/onboarding/presentation/widgets/onboarding_page_content.dart';
 
@@ -33,7 +34,10 @@ class _OnboardingScreensState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      widget.onFinished?.call();
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => MobileNumberScreen()),
+      );
     }
   }
 
@@ -47,7 +51,10 @@ class _OnboardingScreensState extends State<OnboardingScreen> {
   }
 
   void _skip() {
-    widget.onFinished?.call();
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => MobileNumberScreen()),
+    );
   }
 
   @override

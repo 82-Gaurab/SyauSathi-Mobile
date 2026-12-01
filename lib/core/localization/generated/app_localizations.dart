@@ -217,6 +217,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get started'**
   String get onboardingStart;
+
+  /// No description provided for @mobileNumberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Mobile Number'**
+  String get mobileNumberTitle;
+
+  /// No description provided for @mobileNumberSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you a 6-digit code via SMS.'**
+  String get mobileNumberSubtitle;
+
+  /// No description provided for @mobileNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number'**
+  String get mobileNumberLabel;
+
+  /// No description provided for @mobileNumberPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'977'**
+  String get mobileNumberPrefix;
+
+  /// No description provided for @mobileNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'98XXXXXXXX'**
+  String get mobileNumberHint;
+
+  /// No description provided for @mobileNumberPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your number will not be shared with anyone.'**
+  String get mobileNumberPrivacy;
+
+  /// No description provided for @sendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Code'**
+  String get sendOtp;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Verification Code'**
+  String get otpTitle;
+
+  /// No description provided for @otpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to your mobile number.'**
+  String get otpSubtitle;
+
+  /// No description provided for @otpNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive the code?'**
+  String get otpNotReceived;
+
+  /// No description provided for @otpResendTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in 0:42'**
+  String get otpResendTimer;
+
+  /// No description provided for @verifyOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyOtp;
+
+  /// No description provided for @orchardStep.
+  ///
+  /// In en, this message translates to:
+  /// **'FINAL STEP'**
+  String get orchardStep;
+
+  /// No description provided for @orchardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Orchard'**
+  String get orchardTitle;
+
+  /// No description provided for @orchardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your district is required. The other details help us provide better recommendations.'**
+  String get orchardSubtitle;
+
+  /// No description provided for @orchardNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get orchardNameLabel;
+
+  /// No description provided for @orchardNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get orchardNameHint;
+
+  /// No description provided for @districtLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'District *'**
+  String get districtLabel;
+
+  /// No description provided for @districtDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Mustang'**
+  String get districtDefault;
+
+  /// No description provided for @municipalityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Municipality'**
+  String get municipalityLabel;
+
+  /// No description provided for @municipalityDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Gharpajhong Rural Municipality'**
+  String get municipalityDefault;
+
+  /// No description provided for @treeCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of trees (approx.)'**
+  String get treeCountLabel;
+
+  /// No description provided for @treeCountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'50'**
+  String get treeCountHint;
+
+  /// No description provided for @orchardTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Orchard Type'**
+  String get orchardTypeLabel;
+
+  /// No description provided for @orchardTraditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional'**
+  String get orchardTraditional;
+
+  /// No description provided for @orchardHighDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'High Density'**
+  String get orchardHighDensity;
+
+  /// No description provided for @orchardOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get orchardOther;
+
+  /// No description provided for @orchardStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get orchardStart;
 }
 
 class _AppLocalizationsDelegate
