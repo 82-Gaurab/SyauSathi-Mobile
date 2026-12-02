@@ -1,10 +1,11 @@
 import 'dart:async';
 
+import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-
+import 'package:syau_sewa_mobile/app/routes/app_navigator.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
-import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/language_selection_screen.dart';
 
+@RoutePage()
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -16,10 +17,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   void _navigate() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => LanguageSelectionScreen()),
-    );
+    AppNavigator.toLanguageSelector();
   }
 
   @override

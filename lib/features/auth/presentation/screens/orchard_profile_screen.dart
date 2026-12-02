@@ -1,8 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
 
 import '../widgets/auth_ui_widgets.dart';
 
+@RoutePage()
 class OrchardProfileScreen extends StatelessWidget {
   const OrchardProfileScreen({super.key});
 

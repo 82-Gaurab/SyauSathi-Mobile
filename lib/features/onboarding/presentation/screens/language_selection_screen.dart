@@ -1,13 +1,15 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:syau_sewa_mobile/app/routes/app_navigator.dart';
 
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
 import 'package:syau_sewa_mobile/core/services/user_session_service.dart';
-import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 import '../widgets/language_option_tile.dart';
 
+@RoutePage()
 class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
 
@@ -38,10 +40,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
 
       talker.info("Language Set: $selectedLanguage");
 
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => OnboardingScreen()),
-      );
+      AppNavigator.toOnboarding();
     }
 
     return Scaffold(

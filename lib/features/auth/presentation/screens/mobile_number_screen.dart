@@ -1,9 +1,11 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:syau_sewa_mobile/app/routes/app_navigator.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
-import 'package:syau_sewa_mobile/features/auth/presentation/screens/otp_verification_screen.dart';
 
 import '../widgets/auth_ui_widgets.dart';
 
+@RoutePage()
 class MobileNumberScreen extends StatelessWidget {
   const MobileNumberScreen({super.key});
 
@@ -148,10 +150,7 @@ class MobileNumberScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
                 child: AuthPrimaryButton(
                   text: localization.sendOtp,
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => OtpVerificationScreen()),
-                  ),
+                  onPressed: AppNavigator.toOTPVerification,
                 ),
               ),
             ],

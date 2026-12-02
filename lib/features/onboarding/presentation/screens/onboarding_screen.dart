@@ -1,13 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:syau_sewa_mobile/app/routes/app_navigator.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
-import 'package:syau_sewa_mobile/features/auth/presentation/screens/mobile_number_screen.dart';
 import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/onboarding_item.dart';
 import 'package:syau_sewa_mobile/features/onboarding/presentation/widgets/onboarding_page_content.dart';
 
+@RoutePage()
 class OnboardingScreen extends StatefulWidget {
-  final VoidCallback? onFinished;
-
-  const OnboardingScreen({super.key, this.onFinished});
+  const OnboardingScreen({super.key});
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreensState();
@@ -34,10 +34,7 @@ class _OnboardingScreensState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => MobileNumberScreen()),
-      );
+      AppNavigator.toMobileNumber();
     }
   }
 
@@ -51,10 +48,7 @@ class _OnboardingScreensState extends State<OnboardingScreen> {
   }
 
   void _skip() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => MobileNumberScreen()),
-    );
+    AppNavigator.toMobileNumber();
   }
 
   @override

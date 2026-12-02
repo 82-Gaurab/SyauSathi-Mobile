@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
+import 'package:syau_sewa_mobile/app/routes/app_router.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
 import 'package:syau_sewa_mobile/core/services/user_session_service.dart';
-import 'package:syau_sewa_mobile/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:syau_sewa_mobile/l10n/l10n.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 class MyApp extends StatelessWidget {
-  const new({super.key});
+  final AppRouter appRouter;
+  const MyApp({super.key, required this.appRouter});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
     final _language = _session.getLanguage();
 
     talker.info("App language fetched: $_language");
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       locale: Locale(_language),
       localizationsDelegates: const [
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: L10n.all,
-      home: Scaffold(body: SafeArea(child: SplashScreen())),
+      routerConfig: appRouter.config(),
     );
   }
 }

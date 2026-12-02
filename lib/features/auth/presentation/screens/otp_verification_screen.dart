@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
@@ -5,6 +6,7 @@ import 'package:syau_sewa_mobile/features/auth/presentation/screens/orchard_prof
 
 import '../widgets/auth_ui_widgets.dart';
 
+@RoutePage()
 class OtpVerificationScreen extends StatefulWidget {
   const OtpVerificationScreen({super.key});
 
