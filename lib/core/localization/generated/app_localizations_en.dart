@@ -159,4 +159,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orchardStart => 'Get Started';
+
+  @override
+  String get selectDistrict => 'Select district';
+
+  @override
+  String get selectDistrictFirst => 'Select a district first';
+
+  @override
+  String get selectMunicipality => 'Select Gaunpalika';
+
+  @override
+  String get noGaunpalikaAvailable => 'No Gaunpalika listed for this district';
 }

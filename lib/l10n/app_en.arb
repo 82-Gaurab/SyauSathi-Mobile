@@ -50,5 +50,9 @@
   "orchardTraditional": "Traditional",
   "orchardHighDensity": "High Density",
   "orchardOther": "Other",
-  "orchardStart": "Get Started"
+  "orchardStart": "Get Started",
+  "selectDistrict": "Select district",
+  "selectDistrictFirst": "Select a district first",
+  "selectMunicipality": "Select Gaunpalika",
+  "noGaunpalikaAvailable": "No Gaunpalika listed for this district"
 }

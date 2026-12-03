@@ -157,4 +157,16 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get orchardStart => 'सुरु गरौँ';
+
+  @override
+  String get selectDistrict => 'जिल्ला छान्नुहोस्';
+
+  @override
+  String get selectDistrictFirst => 'पहिले जिल्ला छान्नुहोस्';
+
+  @override
+  String get selectMunicipality => 'गाउँपालिका छान्नुहोस्';
+
+  @override
+  String get noGaunpalikaAvailable => 'यस जिल्लाको गाउँपालिका सूची उपलब्ध छैन';
 }

@@ -50,5 +50,9 @@
   "orchardTraditional": "परम्परागत",
   "orchardHighDensity": "उच्च घनत्व",
   "orchardOther": "दुवै",
-  "orchardStart": "सुरु गरौँ"
+  "orchardStart": "सुरु गरौँ",
+  "selectDistrict": "जिल्ला छान्नुहोस्",
+  "selectDistrictFirst": "पहिले जिल्ला छान्नुहोस्",
+  "selectMunicipality": "गाउँपालिका छान्नुहोस्",
+  "noGaunpalikaAvailable": "यस जिल्लाको गाउँपालिका सूची उपलब्ध छैन"
 }

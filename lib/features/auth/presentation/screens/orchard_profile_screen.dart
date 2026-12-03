@@ -1,17 +1,51 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:syau_sewa_mobile/core/data/models/location_model.dart';
+import 'package:syau_sewa_mobile/core/data/repository/nepal_location_repository.dart';
 import 'package:syau_sewa_mobile/core/localization/generated/app_localizations.dart';
 
 import '../widgets/auth_ui_widgets.dart';
 
 @RoutePage()
-class OrchardProfileScreen extends StatelessWidget {
+class OrchardProfileScreen extends StatefulWidget {
   const OrchardProfileScreen({super.key});
+
+  @override
+  State<OrchardProfileScreen> createState() => _OrchardProfileScreenState();
+}
+
+class _OrchardProfileScreenState extends State<OrchardProfileScreen> {
+  String? _selectedDistrict;
+  String? _selectedMunicipality;
+
+  late final NepalLocationRepository _nepalLocationRepository;
+
+  @override
+  void initState() {
+    super.initState();
+    _nepalLocationRepository = NepalLocationRepository();
+    _loadLocation();
+  }
+
+  Future<void> _loadLocation() async {
+    await _nepalLocationRepository.loadData();
+
+    if (mounted) {
+      setState(() {});
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final localization = AppLocalizations.of(context)!;
 
+    final languageCode = Localizations.localeOf(context).languageCode;
+
+    final districts = _nepalLocationRepository.districts;
+
+    final municipalities = _nepalLocationRepository.municipalitiesFor(
+      _selectedDistrict,
+    );
     return AuthScreenShell(
       bottomButton: AuthPrimaryButton(text: localization.orchardStart),
       child: SingleChildScrollView(
@@ -27,7 +61,6 @@ class OrchardProfileScreen extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-
             const SizedBox(height: 3),
 
             Text(
@@ -38,7 +71,6 @@ class OrchardProfileScreen extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ),
-
             const SizedBox(height: 7),
 
             Text(
@@ -49,7 +81,6 @@ class OrchardProfileScreen extends StatelessWidget {
                 height: 1.5,
               ),
             ),
-
             const SizedBox(height: 15),
 
             // Name
@@ -57,23 +88,44 @@ class OrchardProfileScreen extends StatelessWidget {
               label: localization.orchardNameLabel,
               hint: localization.orchardNameHint,
             ),
-
             const SizedBox(height: 12),
 
-            // District
-            _StaticDropdownField(
+            // District dropdown
+            _LocationDropdown(
               label: localization.districtLabel,
-              value: localization.districtDefault,
-            ),
+              hint: localization.selectDistrict,
+              value: _selectedDistrict,
+              items: districts,
+              onChanged: (district) {
+                setState(() {
+                  _selectedDistrict = district;
 
+                  // Reset municipality whenever district changes.
+                  _selectedMunicipality = null;
+                });
+              },
+              languageCode: languageCode,
+            ),
             const SizedBox(height: 12),
 
-            // Municipality
-            _StaticDropdownField(
+            // Dependent municipality dropdown
+            _LocationDropdown(
               label: localization.municipalityLabel,
-              value: localization.municipalityDefault,
+              hint: _selectedDistrict == null
+                  ? localization.selectDistrictFirst
+                  : municipalities.isEmpty
+                  ? localization.noGaunpalikaAvailable
+                  : localization.selectMunicipality,
+              value: _selectedMunicipality,
+              items: municipalities,
+              enabled: _selectedDistrict != null && municipalities.isNotEmpty,
+              onChanged: (municipality) {
+                setState(() {
+                  _selectedMunicipality = municipality;
+                });
+              },
+              languageCode: languageCode,
             ),
-
             const SizedBox(height: 12),
 
             // Number of trees
@@ -82,7 +134,6 @@ class OrchardProfileScreen extends StatelessWidget {
               hint: localization.treeCountHint,
               keyboardType: TextInputType.number,
             ),
-
             const SizedBox(height: 13),
 
             // Orchard type
@@ -94,7 +145,6 @@ class OrchardProfileScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-
             const SizedBox(height: 9),
 
             Row(
@@ -112,55 +162,6 @@ class OrchardProfileScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _StaticDropdownField extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _StaticDropdownField({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: AuthColors.primary,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-
-        const SizedBox(height: 8),
-
-        Container(
-          height: 45,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            border: Border.all(color: AuthColors.primary, width: 1.2),
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  value,
-                  style: const TextStyle(
-                    color: Color(0xFF55554F),
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-              const Icon(Icons.keyboard_arrow_down, color: AuthColors.muted),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
@@ -190,6 +191,52 @@ class _OrchardTypeChip extends StatelessWidget {
           color: selected ? Colors.white : AuthColors.primary,
         ),
       ),
+    );
+  }
+}
+
+class _LocationDropdown extends StatelessWidget {
+  final String label;
+  final String hint;
+  final String? value;
+  final List<LocationModel> items;
+  final String languageCode;
+  final bool enabled;
+  final ValueChanged<String?> onChanged;
+
+  const _LocationDropdown({
+    required this.label,
+    required this.hint,
+    required this.value,
+    required this.items,
+    required this.languageCode,
+    required this.onChanged,
+    this.enabled = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label),
+        const SizedBox(height: 8),
+
+        DropdownButtonFormField<String>(
+          value: items.any((item) => item.id == value) ? value : null,
+          isExpanded: true,
+          hint: Text(hint),
+
+          items: items.map((item) {
+            return DropdownMenuItem<String>(
+              value: item.id,
+              child: Text(item.localizedName(languageCode)),
+            );
+          }).toList(),
+
+          onChanged: enabled ? onChanged : null,
+        ),
+      ],
     );
   }
 }

@@ -385,6 +385,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get Started'**
   String get orchardStart;
+
+  /// No description provided for @selectDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Select district'**
+  String get selectDistrict;
+
+  /// No description provided for @selectDistrictFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a district first'**
+  String get selectDistrictFirst;
+
+  /// No description provided for @selectMunicipality.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Gaunpalika'**
+  String get selectMunicipality;
+
+  /// No description provided for @noGaunpalikaAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Gaunpalika listed for this district'**
+  String get noGaunpalikaAvailable;
 }
 
 class _AppLocalizationsDelegate

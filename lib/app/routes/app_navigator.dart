@@ -26,7 +26,7 @@ class AppNavigator {
     return overlay.context;
   }
 
-  // ---- Basic Navigation ----
+  // Basic Navigation
 
   static Future<T?> push<T extends Object?>(PageRouteInfo route) {
     return context.router.push<T>(route);
@@ -40,7 +40,7 @@ class AppNavigator {
     return context.router.replaceAll(routes);
   }
 
-  // ---- Pop Navigation ----
+  // Pop Navigation
 
   static Future<bool> pop<T extends Object?>([T? result]) {
     return context.router.maybePop<T>(result);
@@ -54,7 +54,7 @@ class AppNavigator {
     context.router.popUntilRoot();
   }
 
-  // ---- Named Route Helpers ----
+  // Named Route Helpers
 
   static Future<void> toSplash() => replace(const SplashRoute());
   static Future<void> toLanguageSelector() =>
@@ -69,7 +69,7 @@ class AppNavigator {
   static Future<void> toOrchardProfile() =>
       replace(const OrchardProfileRoute());
 
-  // ---- Dialog ----
+  // Dialog
 
   static Future<T?> showDialogBox<T>({
     required WidgetBuilder builder,
@@ -82,7 +82,7 @@ class AppNavigator {
     );
   }
 
-  // ---- Bottom Sheet ----
+  // Bottom Sheet
 
   static Future<T?> showBottomSheet<T>({
     required WidgetBuilder builder,
